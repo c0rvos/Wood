@@ -1,0 +1,43 @@
+dialog[data-panel=computer] {
+  width:min(596px,95vw);max-height:92dvh;background:linear-gradient(145deg,#33294efc,#211b37fc)
+}
+dialog[data-panel=computer] section {display:flex;flex-direction:column;max-height:92dvh}
+.computer .pc-feature>svg {color:var(--warm)}
+.computer .tabbar {grid-template-columns:repeat(5,minmax(0,1fr))}
+.computer .tabbar button {flex-direction:column;font-size:13px;gap:5px;padding:10px 0 8px}
+.computer .tabbar svg {width:19px;height:19px}
+.computer .settings-body {padding:15px 3px 5px;overflow-wrap:anywhere}
+.computer .settings-body>p:first-child {margin-top:0}
+.computer .pc-actions,.pc-heading,.pc-feature {display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.computer .pc-actions {margin:12px 0}
+.computer .row .pc-actions {margin:0}
+.computer .row {flex-wrap:wrap}
+.computer .row .grow {min-width:100px}
+.computer .pc-heading {justify-content:space-between;margin:10px 0 4px}
+.computer .pc-heading .setting-label {margin:0}
+.computer .pill {height:36px;padding:0 13px;font-size:13px;gap:6px}
+.computer .settings-body button svg {width:17px;height:17px}
+.computer .icon {height:34px;width:34px}
+.computer p[role=alert] {color:#ffb79f}
+.computer p[role=status] {color:#abeacb}
+.computer .settings-body textarea {height:155px}
+.computer .settings-body .file-editor {font-family:Consolas,monospace;height:205px}
+.computer .settings-body input[hidden] {display:none}
+.computer .frame {display:block;max-height:220px;max-width:100%;border-radius:10px;margin:12px auto}
+.computer .palette i {width:22px;height:22px;border:var(--line);border-radius:7px}
+.computer .field-line {margin:12px 0}
+.computer .field-line input:not([type=checkbox]) {margin:0}
+.computer .pc-feature,.pc-request {background:#17132c96;border:var(--line);border-radius:15px;padding:14px;gap:13px}
+.computer .pc-feature>svg {width:29px;height:29px}
+.computer .pc-feature small {margin:2px 0 0}
+.computer .pc-request {margin:14px 0}
+.computer .pair-qr {display:block;width:min(190px,70%);margin:14px auto 8px;border-radius:15px}
+.computer .pair-url {display:block;text-align:center;color:var(--warm);margin-bottom:16px}
+.computer .certificate-fingerprint code {display:block;overflow-wrap:anywhere;margin:8px 0;font-size:12px}
+@media(max-width:480px) {
+  dialog[data-panel=computer] section {padding:16px 12px}
+  .computer .tabbar {gap:2px}
+  .computer .tabbar button {font-size:11px}
+  .computer .pill {padding:0 10px}
+  .computer .row .pc-actions {width:100%}
+}

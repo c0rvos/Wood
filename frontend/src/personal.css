@@ -1,0 +1,51 @@
+dialog:is([data-panel=calendar],[data-panel=knowledge],[data-panel=notifications]) {
+  width:min(540px,94vw);max-height:90dvh;scrollbar-width:thin
+}
+.personal-tabs,.month-heading,.personal-actions {display:flex;align-items:center;gap:7px}
+.personal-tabs {background:#19142c;padding:4px;border-radius:14px;margin-bottom:12px}
+.personal-tabs button {flex:1;padding:9px 3px;border-radius:11px;font-size:14px}
+.personal-tabs button[aria-pressed=true] {background:#514161;color:var(--warm)}
+.personal svg,.agenda-link svg {width:17px;height:17px}
+.month-heading {margin:12px 0}
+.month-heading strong {flex:1}
+.personal .pill {height:35px;padding:0 13px}
+.personal-actions {justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.days {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.days button {position:relative;font-size:14px;padding:7px 0 10px;border-radius:11px;background:#ffffff08;border:1px solid transparent}
+.days button[data-muted=true] {color:#ac9ebf}
+.days button[data-today=true] {border-color:#ffcf96}
+.days button:hover {background:#ffffff17}
+.days button[aria-pressed=true] {color:#2b1b39;background:var(--warm);font-weight:750}
+.days span {display:flex;gap:3px;position:absolute;bottom:4px}
+.days i {width:5px;height:5px;border-radius:50%;background:#88ebbd}
+.days i.task-dot {background:#d79dff}
+.days button[aria-pressed=true] i {background:#614274}
+.event-editor {display:grid;gap:12px;font-size:14px}
+.event-editor label,.event-editor .pair {min-width:0}
+.event-editor input,.event-editor select,.event-editor textarea,.entry select {
+  font:inherit;border:var(--line);border-radius:11px;padding:10px;background:#19152b;color:inherit;
+  width:100%;min-width:0;margin-top:5px
+}
+.entry select {width:auto;max-width:100%;margin:0;font-size:14px}
+.event-editor textarea {height:180px;resize:vertical}
+.article {border-bottom:var(--line);padding:14px 0;overflow-wrap:anywhere}
+.article summary {cursor:pointer;color:var(--warm);font-weight:600}
+.article>div:first-of-type {white-space:pre-wrap;font-size:14px}
+.personal [role=alert] {color:#ffaca8}
+.alert-button {position:relative}
+.alert-button i {position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px #ffcf99}
+.task-controls {display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.task-controls .pill {height:32px;font-size:13px;padding:0 10px}
+.row small.urgent {color:#ffb8a4}
+@media(max-width:515px){
+  .personal-tabs button {font-size:13px;gap:3px}
+  .personal-tabs svg {display:none}
+  .event-editor .pair {grid-template-columns:1fr}
+  .personal .row {flex-wrap:wrap}
+  .personal .row .grow {min-width:100px}
+  .app header nav {gap:4px}
+}
+@media(max-width:380px) {
+  .app header .pill {width:33px;height:33px}
+  .app header .brand {font-size:17px}
+}

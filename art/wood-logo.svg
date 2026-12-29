@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#352b5c"/>
+      <stop offset="0.52" stop-color="#251e43"/>
+      <stop offset="1" stop-color="#17122c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.42" cy="0.38" r="0.65">
+      <stop offset="0" stop-color="#f2b890" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#f2b890" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#fffbea"/>
+      <stop offset=".68" stop-color="#fff3ce"/>
+      <stop offset="1" stop-color="#ffcf99"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d2f58a"/>
+      <stop offset="1" stop-color="#93c83e"/>
+    </linearGradient>
+    <linearGradient id="eyes" x2="0" y2="1">
+      <stop stop-color="#301c35"/>
+      <stop offset=".6" stop-color="#492439"/>
+      <stop offset="1" stop-color="#bb5f37"/>
+    </linearGradient>
+  </defs>
+  <rect id="badge" x="8" y="8" width="496" height="496" rx="116" fill="url(#bg)"/>
+  <rect id="rim" x="16" y="16" width="480" height="480" rx="108" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2.5"/>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#glow)" pointer-events="none" id="sheen"/>
+  <g id="mark">
+    <path fill="#ffdc95" d="M94 119 Q99 148 120 151 Q99 155 94 183 Q89 155 68 151 Q89 148 94 119 M402 139 Q406 160 421 162 Q405 166 402 184 Q398 166 383 162 Q398 160 402 139"/>
+    <g stroke="#361e36" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <!-- WOOD's two leaves and short stem -->
+      <path d="M254 170 Q246 106 313 77" stroke="#8fc844" stroke-width="24" fill="none"/>
+      <path fill="url(#leaf)" d="M254 130 Q254 36 394 42 Q383 139 254 130 Z M251 143 Q155 165 127 74 Q234 56 251 143 Z"/>
+      <path fill="#63993e" d="M264 123 Q302 87 353 74 Q319 88 300 116 Q276 124 264 123 M239 137 Q206 108 167 99 Q198 111 209 140 Z" stroke="none"/>
+      <path stroke="#f0ffa9" stroke-width="10" fill="none" d="M295 80 Q316 63 350 60 M160 88 Q182 85 201 93"/>
+      <!-- Round body, feet and paws -->
+      <path fill="url(#cream)" d="M256 151 C375 151 442 241 442 343 Q442 398 379 422 Q374 465 335 465 Q301 465 291 438 Q256 442 221 438 Q211 465 177 465 Q138 465 133 422 Q70 398 70 343 C70 241 137 151 256 151 Z"/>
+      <path fill="#f2a375" stroke="none" d="M89 351 Q123 416 256 413 Q389 416 423 351 Q410 401 372 406 L366 422 Q358 447 332 443 Q311 439 305 422 Q256 430 207 422 Q201 439 180 443 Q154 447 146 422 L140 406 Q102 401 89 351"/>
+      <path fill="url(#cream)" d="M99 379 C44 422 15 310 73 312 Q91 313 99 340 M413 379 C468 422 497 310 439 312 Q421 313 413 340"/>
+      <path fill="none" stroke="#fff" stroke-width="15" d="M156 209 Q173 194 198 188"/>
+      <path fill="#f67f83" stroke-width="11" d="M226 330 Q256 343 286 330 Q281 370 256 370 Q231 370 226 330 Z"/>
+    </g>
+    <g id="eye">
+      <ellipse cx="176" cy="291" rx="32" ry="45" fill="url(#eyes)" stroke="#361e36" stroke-width="9"/>
+      <circle cx="166" cy="271" r="13" fill="white"/>
+      <circle cx="187" cy="307" r="7" fill="#ffe1ab"/>
+      <ellipse cx="145" cy="351" rx="33" ry="16" fill="#ff998c"/>
+      <path d="M132 346 l-5 9 M147 346 l-5 9 M162 346 l-5 9" stroke="#f66b71" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <use href="#eye" transform="translate(512 0) scale(-1 1)"/>
+  </g>
+</svg>

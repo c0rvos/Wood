@@ -1,0 +1,25 @@
+services:
+  wood:
+    build: .
+    restart: unless-stopped
+    env_file: .wood/cloud.env
+    volumes:
+      - wood-data:/data
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      WOOD_DOMAIN: ${WOOD_DOMAIN:?Set WOOD_DOMAIN to the public DNS hostname}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls-data:/data
+      - tls-config:/config
+volumes:
+  wood-data:
+  tls-data:
+  tls-config:

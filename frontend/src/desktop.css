@@ -1,0 +1,118 @@
+.desktop {
+  --side:226px;
+  --ink:#19182d;
+  --mute:#bdb7d2;
+  --glow:#ffce9e;
+  background:var(--ink);
+}
+.desktop.compact {--side:70px}
+.desktop :is(.landscape,.stars) {left:var(--side);width:calc(100% - var(--side))}
+.desktop .landscape img {object-fit:cover;object-position:78% center}
+.desktop .landscape:after {
+  background:linear-gradient(180deg,#0e102876,transparent 21%,#2215331f 50%,transparent 77%,#0d092a85);
+}
+.desk-side {
+  position:absolute;inset:0 auto 0 0;width:var(--side);height:100dvh;min-height:520px;
+  display:flex;flex-direction:column;padding:0 13px 12px;gap:3px;
+  border-right:1px solid #ffffff16;
+  background:linear-gradient(190deg,#25233a,#19182d 52%,#171628);
+  user-select:none;
+}
+.desk-brand {
+  display:flex;align-items:center;gap:10px;height:75px;padding-left:10px;
+  font-size:21px;letter-spacing:.12em;font-weight:850;color:#fff2d6;
+  app-region:drag;flex:none;
+}
+.desk-brand img {width:32px;height:32px;border-radius:8px;flex:none}
+.desk-side button {
+  height:39px;width:100%;justify-content:flex-start;gap:11px;
+  border-radius:10px;padding:0 12px;font-size:14px;font-weight:520;
+  color:#e4dff1;
+}
+.desk-side button svg {width:17px;height:17px;color:#c5bed9}
+.desk-side button span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.desk-side button:hover:not(:disabled),.desk-side [aria-current=true] {background:#ffffff0e;color:white}
+.desk-side button:disabled {opacity:.55}
+.desk-side kbd {margin-left:auto;font:500 11px 'DM Sans Variable';opacity:.68}
+.desk-side b {margin-left:auto;color:var(--warm);font-size:12px}
+.desk-side .desk-new {background:var(--glow);color:#38253a;font-weight:700;margin-bottom:4px;height:42px}
+.desk-side .desk-new svg {color:inherit;width:19px;height:19px}
+.desk-side .desk-new:hover:not(:disabled) {background:#ffdfbb;color:#38253a}
+.desk-side .desk-section {
+  margin:19px 0 4px;padding:0 12px;font-size:10px;color:#aba5c5;
+  letter-spacing:.14em;text-transform:uppercase;font-weight:750;justify-content:space-between;
+}
+.desk-recent {flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff18 transparent}
+.desk-recent p {color:var(--mute);font-size:13px;margin:6px 12px}
+.desk-recent button {height:34px;font-size:13px;color:var(--mute)}
+.desk-recent .desk-section {height:24px}
+.desk-recent button svg {width:14px;height:14px}
+.desk-side .desk-settings {margin-top:auto;position:relative}
+.desk-side .desk-settings:before {content:'';position:absolute;top:-5px;left:0;right:0;border-top:1px solid #ffffff16}
+.desktop header {
+  left:var(--side);right:0;top:0;height:54px;padding:0 20px;
+  justify-content:flex-end;gap:10px;app-region:drag;user-select:none;
+}
+.desktop header button {app-region:no-drag}
+.desktop header .sync-pill {margin:0;height:32px;padding-inline:12px;font-size:12px}
+.desk-head {margin-right:auto;display:flex;align-items:center;gap:10px}
+.desktop header .icon {height:34px;width:34px;background:none;border:none;box-shadow:none}
+.desktop header .icon svg {width:18px;height:18px}
+.desk-date {font-size:13px;font-weight:550;color:#e3def2}
+.desk-date:hover {color:var(--glow)}
+html[data-shell=electron] .desktop header {
+  padding-right:max(158px,calc(100vw - env(titlebar-area-width, 100vw) + 14px));
+  height:48px;
+}
+.desktop .stage {margin-left:var(--side)}
+.desktop main {width:min(696px,calc(100% - 64px));padding:clamp(74px,calc(43dvh - 224px),29dvh) 0 92px}
+.desktop h1 {font-size:clamp(39px,min(4.3vw,6.9dvh),64px);margin:13px 0 29px;color:#fff9e9;text-shadow:0 2px 15px #301e43a8}
+.desktop .mascot {height:clamp(72px,11.6dvh,110px)}
+.desktop .composer {
+  padding:15px 16px 14px;
+  border-radius:23px;
+  background:linear-gradient(120deg,#241e3aef,#211c36e8);
+  border:1px solid #fff3e967;box-shadow:0 18px 44px #160d373f,inset 0 1px #fff7f114;
+  backdrop-filter:blur(22px);
+}
+.desktop .composer:focus-within {border-color:var(--glow);box-shadow:0 0 0 3px #ffcf9c20,0 16px 42px #160d3744}
+.desktop .work-modes {border:0;padding:0;margin:0 0 16px;gap:3px}
+.desktop .work-modes button {font-size:13px;padding:7px 12px;gap:6px;border-radius:10px}
+.desktop .work-modes button[aria-pressed=true] {color:#ffdaaf;background:#ffc68f21;box-shadow:inset 0 0 0 1px #ffce9c35}
+.desktop .work-modes .runs {color:#c7bfd7}
+.desktop .composer textarea {font-size:17px;height:clamp(62px,8.5dvh,98px)}
+.desktop .composer textarea::placeholder {color:#c9bfd6}
+.desktop .mode {font-size:13px}
+.desktop .controls .send {width:40px;height:40px;border-radius:14px}
+.desktop .controls .send:disabled {background:#dbb99f;color:#4d3943}
+.desktop .controls .send svg {width:22px;height:22px}
+.desktop .controls .mic svg,.desktop .controls .attach svg {width:18px;height:18px}
+.desktop .shortcut {border-radius:13px;height:41px;background:#231c39c9;border-color:#fff3e943;padding:0 16px}
+.desktop .shortcut:hover {transform:translateY(-2px);background:#3b2c52}
+.desktop footer {left:calc(var(--side) + 23px);right:23px;bottom:20px}
+.desktop footer .pill {border-color:#ffffff21;background:#101127af;font-size:12px;height:35px}
+.desktop.chatting main {padding:63px 0 70px;width:min(795px,calc(100% - 54px))}
+.desktop.chatting main:has(.comparison-cards) {width:min(1100px,calc(100% - 54px))}
+.desktop.chatting main:has(.comparison-cards) .composer {width:min(100%,795px);align-self:center}
+.desktop.chatting .composer {padding-block:11px}
+.desktop.chatting .composer textarea {height:44px;font-size:16px}
+.desktop.chatting .work-modes {margin-bottom:9px}
+.desktop.chatting .log {background:#1a1830e6;border-color:#fff1e539;border-radius:20px}
+.desktop.chatting .user {background:#544365}
+.desktop .toast {left:calc(50% + var(--side)/2)}
+.desktop.compact .desk-side :is(span,kbd,.desk-section,.desk-recent,b) {display:none}
+.desktop.compact .desk-side :is(button,.desk-brand) {justify-content:center;padding:0}
+@media(max-width:900px) {
+  .desktop {--side:70px}
+  .desktop .desk-side :is(span,kbd,.desk-section,.desk-recent,b),.desk-head .icon {display:none}
+  .desktop .desk-side :is(button,.desk-brand) {justify-content:center;padding:0}
+}
+@media(max-height:700px) {
+  .desktop main {padding-top:62px}
+  .desktop .mascot {height:64px}
+  .desktop h1 {font-size:39px;margin:7px 0 18px}
+  .desktop .composer textarea {height:48px}
+  .desktop .desk-brand {height:59px}
+  .desktop .desk-section {margin-top:10px}
+  .desktop .shortcuts {margin-top:12px}
+}

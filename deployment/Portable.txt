@@ -1,0 +1,16 @@
+WOOD for Windows x64
+
+Extract the entire WOOD folder to a writable location, then open WOOD.exe.
+Keep runtime, desktop, backend and frontend beside it. Electron and Rust search are bundled.
+No Node.js or separate Python installation is required. Git and Ollama are optional.
+The first launch creates a private .env file. The .wood folder holds your local data.
+Do not share your working folder. Distribute only the original ZIP.
+For Android, install the matching WOOD-Android.apk (v2.0) and use Pair phone in the desktop header. See documentation/mobile.md.
+Talk starts with ready per-job presets built from free Groq and Gemini models. They apply only where your saved keys and WOOD_FREE_MODELS allow them, fail over only to confirmed-free models before output starts, and can be edited per job (or reset to Auto) in Job > Models by job. See documentation/creation.md.
+After editing .env (for example WOOD_FREE_MODELS or WOOD_CLOUDFLARE_ACCOUNT_ID for Cloudflare photos), restart WOOD.
+
+To back up: from this folder in PowerShell, run
+.\runtime\python.exe -E -s -m backend.backup create profile.wood-backup.zip
+
+The backup is unencrypted. For recovery see documentation/deployment.md.
+This build is unsigned. Only run copies you trust.

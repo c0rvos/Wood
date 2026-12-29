@@ -1,0 +1,17 @@
+{
+  "name": "WOOD · Personal assistant",
+  "short_name": "WOOD",
+  "id": "/",
+  "scope": "/",
+  "description": "WOOD personal assistant, tasks, memory and workflows",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#181534",
+  "theme_color": "#181534",
+  "icons": [
+    {"src":"/wood-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"/wood-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+    {"src":"/wood-maskable-192.png","type":"image/png","sizes":"192x192","purpose":"maskable"},
+    {"src":"/wood-maskable-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}

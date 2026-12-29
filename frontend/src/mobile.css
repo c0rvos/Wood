@@ -1,0 +1,15 @@
+header .sync-pill{margin:0 auto 0 18px;height:35px;font-size:13px;padding:0 13px;gap:6px}
+header .sync-pill svg:first-child{width:16px;height:16px}
+.sync-pill[data-state=synced],.pair-head[data-state=synced]{background:#123c36c9;color:#adffdc;border-color:#7af6bc66}
+.pairing .pair-head,.pair-info{display:flex;align-items:center;gap:10px;border:var(--line);border-radius:15px;background:#15112985;padding:14px}
+.pair-head small{margin:0 0 0 auto;font-variant-numeric:tabular-nums}
+.pairing .pair-code{display:block;width:min(248px,90%);margin:20px auto 0;border-radius:14px;image-rendering:pixelated}
+.pairing .pill,.pairing select{width:100%;margin-top:12px}
+.pairing input{font-size:24px;letter-spacing:7px;text-align:center;width:100%}
+.pair-info{margin-top:18px;font-size:13px;color:#d6cbe4;align-items:flex-start}
+.pair-info svg{color:#9defce}
+.phone-tools>span{float:right;color:#a9f6ce;font-size:13px}
+.phone-tools small{display:block;margin:7px 0 0}
+.phone-tools textarea,.pairing select{padding:10px;border-radius:12px;border:var(--line);background:#231d35;color:inherit;font:inherit}
+.phone-tools textarea{margin-top:10px;height:80px}
+@media(max-width:800px){header .sync-pill{margin-left:8px;padding:0 8px;font-size:12px}header nav{gap:5px}header nav .new span{display:none}}

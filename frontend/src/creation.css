@@ -1,0 +1,53 @@
+.job-picker {position:relative;min-width:0}
+.create-actions,.document-files,.document-files button,.save-answer button {display:flex;align-items:center;gap:7px}
+.create-actions {margin:-8px 0 16px;justify-content:center;flex-wrap:wrap}
+.create-actions .pill {font-size:13px;height:36px;padding:0 13px}
+.create-actions .pill svg:first-child {width:16px;height:16px;color:var(--warm)}
+.document-files {border:var(--line);background:#18142cb8;flex-wrap:wrap;padding:14px;gap:10px;border-radius:14px;margin:18px 0 12px;color:var(--warm)}
+.document-files>div {flex:1 1 150px;min-width:0}
+.document-files strong,.document-files small {display:block;overflow-wrap:anywhere}
+.document-files strong {font-size:14px;color:#fff6ec;line-height:1.35}
+.document-files small {color:#cbbfda;font-size:12px;margin-top:3px}
+.document-files button,.answer a.download-file {background:#ffcd9b17;color:var(--warm);padding:8px 11px;font-size:13px;border-radius:10px}
+.document-files button:hover,.answer a.download-file:hover {background:#ffcd9b2b}
+.document-files button:disabled {opacity:.6}
+.job-picker>button {max-width:100%}
+.job-picker>button>span {max-width:135px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.job-picker>button[data-picked=true] {color:var(--warm);background:#ffcd9b15}
+.job-popup {position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);width:222px;max-height:min(45vh,350px);overflow:auto;background:#28223d;border:1px solid #ffffff2b;box-shadow:0 14px 48px #09071877;border-radius:17px;z-index:9;padding:7px;scrollbar-width:thin}
+.work-modes .job-popup button,.desktop .work-modes .job-popup button {width:100%;justify-content:flex-start;text-align:left;gap:10px;border-radius:10px;font-weight:500;padding:10px 12px;font-size:14px}
+.job-popup button svg:last-child:not(:first-child) {margin-left:auto;color:var(--warm)}
+.job-popup select,.image-options select {background:#17132c;color:#f4eef9;border:var(--line);padding:8px;border-radius:10px;font:inherit;font-size:13px}
+.job-popup select {width:100%;margin:4px 0}
+.job-settings,.code-block {border-radius:15px;background:#16132b99;border:var(--line);padding:14px;margin:14px 0}
+.job-settings small {color:#cbbfda;display:block}
+.job-settings .inline,.image-options,.image-options button,.save-answer,.code-block>div,.answer a.copy {display:inline-flex;align-items:center;gap:6px}
+.job-settings .job-list {max-height:230px;overflow:auto;margin:8px 0 12px;padding-right:8px;scrollbar-width:thin}
+.job-list>div {display:flex;gap:6px;align-items:center;border-bottom:var(--line);padding:5px 0}
+.preferences .job-list label:not(.switch-row) {display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;gap:6px;flex:1;margin:0;font-size:13px;overflow-wrap:anywhere}
+.job-settings .job-list select {margin:0;height:35px;padding:5px 7px;font-size:12px;text-overflow:ellipsis}
+.preferences .job-settings input[type=search] {margin-top:12px}
+.image-options {color:var(--warm);font-size:13px;margin:0 5px 10px;max-width:calc(100% - 10px)}
+.image-options button {overflow-wrap:anywhere;text-align:left}
+.image-options select {padding:5px 9px}
+.reply img.rendered-picture {display:block;width:min(100%,520px);height:auto;max-height:52dvh;object-fit:contain;object-position:left;image-rendering:auto;margin:0;border-radius:14px}
+.answer-actions .copy {white-space:nowrap}
+.save-answer {flex-wrap:wrap;color:var(--warm)}
+.save-answer button,.code-block button {padding:4px;font-size:12px}
+.save-answer button:hover,.code-block button:hover,.edit-message:hover {text-decoration:underline}
+.code-block {padding:0;overflow:hidden;background:#130f21}
+.code-block>div {width:100%;padding:6px 11px;gap:10px;background:#ffffff0b;color:#d6cfe5;font-size:12px;flex-wrap:wrap}
+.code-block>div span {margin-right:auto;overflow-wrap:anywhere}
+.answer .code-block pre {margin:0;white-space:pre;overflow:auto;border-radius:0;max-height:52vh}
+.user .edit-message {font-size:11px;color:#f3d5ff;display:inline-flex;margin-left:10px;opacity:.8}
+.work-modes {position:relative;z-index:4}
+.composer:has(.job-popup) {z-index:6}
+@media(max-width:560px){
+  .job-picker>button>span {max-width:66px}
+  .composer .work-modes button {font-size:12px;padding:6px 7px;gap:4px;white-space:nowrap}
+  .composer .work-modes>.job-picker {position:static}
+  .work-modes .job-popup {left:52%}
+  .composer .work-modes>.job-picker>button svg:last-child {display:none}
+  .code-block>div {gap:3px}
+  .job-settings {padding:10px}
+}

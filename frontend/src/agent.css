@@ -1,0 +1,61 @@
+.work-modes,.work-modes button,.run-title,.step-heading,.edit-step>div,.run-actions {
+  display:flex;align-items:center;gap:7px
+}
+.work-modes {gap:4px;margin:-4px 0 13px;padding-bottom:11px;border-bottom:1px solid #ffffff21}
+.work-modes button {
+  color:#e2d9ed;font-weight:550;font-size:14px;padding:7px 13px;border-radius:18px;
+}
+.work-modes button:hover {background:#ffffff14}
+.work-modes button[aria-pressed=true] {background:#ffce9f;color:#34243f}
+.work-modes .runs {margin-left:auto}
+.work-modes svg,.agent-log svg {width:16px;height:16px}
+.work-modes button:disabled,.run-panel button:disabled {opacity:.55}
+.composer .agent-hint {margin:-4px 7px 11px;color:#ffddb8}
+.agent-log {white-space:normal;min-height:120px;scrollbar-gutter:stable}
+.run-title strong {color:var(--warm);font-size:16px}
+.run-title small {margin-left:auto;text-align:right}
+.run-panel .icon {width:30px;height:30px}
+.run-goal {font:450 24px/1.28 'Fraunces Variable', Georgia, serif;margin:10px 0 18px;white-space:pre-wrap}
+.run-step,.edit-step {
+  border:var(--line);border-radius:15px;background:#1e1935ab;padding:12px;margin:9px 0
+}
+.run-step {display:flex;align-items:flex-start;gap:11px;font-size:14px}
+.run-step[data-next=true] {border-color:var(--warm);background:#ffca9310}
+.step-index {
+  display:grid;place-items:center;font-weight:600;color:#ffdbbd;
+  width:26px;height:26px;border-radius:50%;background:#493451
+}
+.step-heading {justify-content:space-between;flex-wrap:wrap;gap:4px}
+.step-heading small {text-transform:capitalize}
+.step-text,.step-result {white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;margin:4px 0}
+.step-result {color:#a7edce}
+.run-step[data-state=failed] .step-result,.run-panel [role=alert] {color:#ffabaa}
+.run-step[data-state=done] .step-index {background:#264843;color:#a7edce}
+.edit-step select,.run-panel .edit-step textarea,.run-panel .edit-step input {
+  background:#17132d;color:inherit;outline-offset:2px;border:var(--line);border-radius:10px;padding:8px;font:inherit;min-width:0
+}
+.edit-step select {flex:1}
+.run-panel .edit-step input {width:auto}
+.run-panel .schedule-input {margin-top:8px;flex-wrap:wrap}
+.run-panel .schedule-input input[type=number] {width:78px}
+.run-panel .edit-step textarea {height:76px;margin-top:9px;resize:vertical}
+.run-actions {flex-wrap:wrap;justify-content:flex-end;min-width:0;margin:14px 0 0;padding:0;border:0}
+.run-panel .run-actions button {padding:0 12px;height:36px;font-size:13px}
+.run-panel .run-actions button:not(.accent) {border-color:#ffffff40}
+@media(max-width:515px) {
+  .work-modes button {gap:5px;padding:7px 9px;font-size:13px}
+  .work-modes .runs span {display:none}
+  .edit-step>div {flex-wrap:wrap}
+  .run-panel .edit-step input {order:4;width:100%}
+  .run-goal {font-size:21px}
+  .agent-log {padding:12px}
+}
+@media(max-height:760px) {
+  .app:not(.chatting) main {padding-top:82px}
+  .work-modes {margin-bottom:8px;padding-bottom:7px}
+}
+@media(max-height:715px) and (max-width:515px) {
+  .app:not(.chatting) .mascot {height:58px}
+  .app:not(.chatting) .welcome h1 {margin:8px 0 15px}
+  .app:not(.chatting) .shortcuts {margin-top:10px}
+}

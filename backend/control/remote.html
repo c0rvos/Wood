@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOOD · Media remote</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;color:#fff9ef;
+    background:radial-gradient(ellipse at top,#49365f,#19162f 80%);font:16px/1.5 system-ui,sans-serif}
+  main{width:min(420px,94vw);padding:24px;text-align:center}strong{letter-spacing:.25em;color:#ffcd9f}
+  h1{font:600 31px Georgia,serif}p{color:#dfd4ef}output{color:#ffcd9f;font-size:40px;letter-spacing:.15em}
+  button{font:inherit;font-weight:600;cursor:pointer;padding:16px;border-radius:18px;border:1px solid #ffffff35;
+    background:#ffffff10;color:inherit}button:disabled{opacity:.5}#join{background:#ffcd9f;color:#332449}
+  #buttons:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+  #leave{font-size:14px;border:0;background:none;text-decoration:underline}
+  .certificate{font-size:13px;overflow-wrap:anywhere}.certificate code{color:#ffcd9f}
+</style></head>
+<body><main>
+  <strong>WOOD</strong><h1>Media remote</h1>
+  <output id="code"></output>
+  <p id="message" role="status">Use a trusted private network. Each request needs approval on the PC.</p>
+  <p class="certificate">HTTPS certificate SHA-256:<br><code>{{FINGERPRINT}}</code><br>
+    If your browser warns about this self-signed certificate, compare its fingerprint with the one shown on the PC before continuing.</p>
+  <button id="join">Request pairing</button>
+  <div id="buttons" hidden>
+    <button data-action="quieter">Volume −</button><button data-action="louder">Volume +</button>
+    <button data-action="mute">Mute / unmute</button><button data-action="play_pause">Play / pause</button>
+  </div>
+  <button hidden id="leave">Disconnect</button>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const buttons=[...document.querySelectorAll('[data-action]')]
+const messages={pending:'Waiting for approval on the PC…',approved:'Approved on the PC.',rejected:'Request declined.',
+  expired:'Request expired.',failed:'Windows could not perform that action.'}
+let token='',timer,busy=false
+async function send(action){
+  if(busy)return
+  busy=true
+  clearTimeout(timer)
+  buttons.forEach(b=>b.disabled=true)
+  try{
+    const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},
+      credentials:'omit',body:JSON.stringify(token?{action,token}:{action}),signal:AbortSignal.timeout(6000)})
+    if(!res.ok)throw Error()
+    const data=await res.json()
+    if(data.state==='off')throw Error()
+    el('join').hidden=true
+    el('leave').hidden=false
+    if(data.token){
+      token=data.token
+      el('code').textContent=data.code
+      el('message').textContent='Enter this code in WOOD on your PC to pair.'
+    }
+    if(data.state==='paired'){
+      el('code').textContent=''
+      el('message').textContent=messages[data.result]||'Paired. Choose a request to send to the PC.'
+      el('buttons').hidden=false
+      buttons.forEach(b=>b.disabled=data.result==='pending')
+    }
+    timer=setTimeout(()=>send('check'),1500)
+  }catch{
+    token=''
+    el('code').textContent=''
+    el('buttons').hidden=el('join').hidden=el('leave').hidden=true
+    el('message').textContent='Disconnected. Start a new session on the PC to pair again.'
+  }finally{busy=false}
+}
+el('join').onclick=()=>send('join')
+el('leave').onclick=()=>send('disconnect')
+buttons.forEach(b=>b.onclick=()=>send(b.dataset.action))
+</script></body></html>

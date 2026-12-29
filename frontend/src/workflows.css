@@ -1,0 +1,22 @@
+dialog[data-panel=workflows] {width:min(780px,95vw);max-height:92dvh;background:linear-gradient(145deg,#35294e,#211b36)}
+.automation-studio {background:#18142990;border:var(--line);padding:18px;border-radius:16px;margin:14px 0}
+.automation-studio strong,.automation-studio>div {display:flex;align-items:center;gap:9px;color:#ffd1ac}
+.automation-studio>div {justify-content:space-between;flex-wrap:wrap}
+.workflows .automation-studio textarea {height:86px;resize:vertical;font:inherit;margin:12px 0}
+.flow-templates {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.flow-templates button {background:#ffffff08;border:var(--line);border-radius:13px;align-items:flex-start;text-align:left;flex-direction:column;gap:6px;padding:14px;font-size:14px}
+.flow-templates button:hover {background:#ffffff14}
+.flow-templates svg {color:#ffca9c}
+dialog[data-panel=workflows] section {display:flex;flex-direction:column;max-height:92dvh}
+.workflows .flow-box {margin:12px 0;background:#170f2d80;border:var(--line);border-radius:15px;padding:13px;overflow-wrap:anywhere}
+.workflows .pair {margin-top:12px}
+.workflows .field-line {gap:12px}
+.workflows .flow-box pre {white-space:pre-wrap;max-height:32vh;overflow:auto;font:inherit;line-height:1.65}
+.workflows .flow-box pre+.field-line {flex-wrap:wrap}
+.workflows .wide,.workflows .save-row {margin-top:14px}
+.workflows .pill {height:36px;padding:0 14px;font-size:13px}
+.workflows textarea {height:200px;font-family:Consolas,monospace}
+.workflows svg {width:17px;height:17px}
+.workflows .field-line select {min-width:0;margin:0}
+.workflows [role=alert] {color:#ffb8a4}
+.workflows .tabbar {gap:1px;font-size:13px}

@@ -1,0 +1,24 @@
+name: WOOD API
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix frontend ci
+      - run: python -m backend.export_api
+      - run: npm --prefix frontend run contracts
+      - run: git diff --exit-code -- frontend/src/contracts.d.ts
+      - run: npm --prefix frontend run build
+      - run: npm --prefix frontend test
+      - run: npm --prefix frontend run test:db
